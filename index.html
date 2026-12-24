@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 Hash Finder</title>
+<meta name="claude:search" content="Mobile GTA 6 hash finder with data from Save Garage and gta6-hash-database. Type a name, model or hash to find NPC looks, hairstyles, skin tones, beards, tattoos, NPC clothing, peds, vehicles, natives and the full 1.7 million hash database, with copy buttons. Each look lists its kits and a Kerosene line. Dark neon style, pink and cyan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#120a24">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf4ff,#120a24);--panel:light-dark(#ffffff,#1d1238);--line:light-dark(#e6d6f5,#33215c);--ink:light-dark(#1b0f33,#f3ecff);--mute:light-dark(#6b5a86,#b3a3d6);--pink:light-dark(#d4146f,#ff4fa7);--cyan:light-dark(#007f99,#36e4ff);--chip:light-dark(#f1e5fb,#2a1a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;margin:0}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(160deg,#2b0f52,#120a24 70%);color:#f3ecff;padding:22px 16px 18px}
+.top .in{max-width:900px;margin:auto}
+.top h1{font-size:clamp(30px,7vw,46px)}
+.top h1 b{color:#ff4fa7;font-weight:700}
+.mby{display:inline-block;margin-bottom:10px;padding:6px 14px;border-radius:999px;border:2px solid #ff4fa7;background:linear-gradient(90deg,rgba(255,79,167,.18),rgba(54,228,255,.18));font:700 13px/1.2 "Chakra Petch",sans-serif;letter-spacing:.18em;color:#f3ecff;box-shadow:0 0 14px rgba(255,79,167,.55),inset 0 0 10px rgba(54,228,255,.25);animation:mby 2.4s ease-in-out infinite}
+.mby{text-decoration:none}.mby i{display:block;margin-top:3px;font:600 11px/1.2 "JetBrains Mono",monospace;letter-spacing:.04em;color:#cbbcf0;text-align:center}
+.mby span{color:#36e4ff;text-shadow:0 0 8px #36e4ff,0 0 18px rgba(54,228,255,.6)}
+@keyframes mby{50%{box-shadow:0 0 22px rgba(54,228,255,.7),inset 0 0 12px rgba(255,79,167,.3);border-color:#36e4ff}}
+.top p{margin:8px 0 0;color:#cbbcf0;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.bar .in{max-width:900px;margin:auto;display:grid;gap:10px}
+#q{width:100%;font:16px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+#q:focus{border-color:var(--pink)}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.who .chip[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#06121a}
+</style>
+<header class="top"><div class="in">
+  <a class="mby" href="https://github.com/Sxniex" target="_blank" rel="noopener">⚡ MADE BY <span>SXNIEX</span> ⚡ <i>github.com/Sxniex</i></a>
+  <h1>GTA 6 <b>Hash</b> Finder</h1>
+  <p id="sub">Loading data…</p>
+</div></header>
+<div class="bar"><div class="in">
+  <input id="q" type="search" placeholder="Try: Bones tattoos, Jeremy hair, Pricilla skin…" autocomplete="off" aria-label="Search">
+  <div class="row" id="cats" role="group" aria-label="Category"></div>
+  <div class="row who" id="who" role="group" aria-label="Character"></div>
+</div></div>
+
+<style>
+main{max-width:900px;margin:auto;padding:14px 16px 40px}
+.count{color:var(--mute);font-size:14px;margin:2px 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.card h2{font-size:19px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--chip);color:var(--mute)}
+.tag.ok{background:#11a36a;color:#fff}.tag.j{color:var(--cyan)}.tag.l{color:var(--pink)}
+.hx{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);font:600 15px "JetBrains Mono",monospace;color:var(--pink)}
+.meta{color:var(--mute);font-size:14px;margin-top:6px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--cyan);min-height:32px}
+.kits{display:grid;gap:6px;margin-top:8px}
+.kit{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:6px}
+.kit span{font-size:13px;color:var(--mute)}
+.kit button{border:0;background:none;font:600 14px "JetBrains Mono",monospace;color:var(--ink);min-height:36px;padding:0 4px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.act button{min-height:44px;padding:8px 14px;border-radius:10px;border:0;background:var(--pink);color:#fff;font-weight:700;font-size:14px}
+.act button.alt{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+#more{display:block;width:100%;min-height:48px;margin-top:6px;border-radius:12px;border:1px dashed var(--line);background:none;font-weight:700}
+.empty{padding:30px 10px;text-align:center;color:var(--mute)}
+  .card.npc{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
+.sugg{margin:4px 4px 0 0;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-weight:600}
+.code{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--chip);font:600 12px/1.4 "JetBrains Mono",monospace;overflow-wrap:anywhere;color:var(--cyan)}
+.chip.bodybtn{border-color:var(--pink);color:var(--pink)}.chip.bodybtn[aria-pressed=true]{background:var(--pink);color:#fff}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--cyan);color:#06121a;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+</style>
+<main>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+  <button id="more" hidden>Show more</button>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:20px 16px 34px;color:var(--mute);font-size:13px}
+footer .in{max-width:900px;margin:auto;display:grid;gap:6px}
+footer a{color:var(--cyan)}
+</style>
+<footer><div class="in">
+  <p><b>Made by Sxniex</b> · <a href="https://github.com/Sxniex" target="_blank" rel="noopener">github.com/Sxniex</a></p>
+  <p>The full database (1,731,544 hashes) is gta6-hash-database as of December 16, 2026. Data taken from <a href="https://github.com/NotHGM/save-garage">Save Garage</a> 1.68.0 (GPL-3.0) and <a href="https://github.com/NotHGM/gta6-hash-database">gta6-hash-database</a> (MIT), both by NotHGM. This page is unofficial and not affiliated with Save Garage or Rockstar.</p>
+  <p>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage">https://github.com/NotHGM/save-garage</a>). Modified, unofficial version — not made, checked or supported by NotHGM. Licensed GPL-3.0.</p>
+  <p>Almost nothing is console-tested: only what is marked Confirmed. Always back up your save. Kerosene lines are built from each look's kits.</p>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const H=h=>'0x'+h.toUpperCase();
+const CATS=[['all','All'],['looks','NPC looks'],['hair','Hairstyles'],['skin','Skin tones'],['beards','Beards'],['tattoos','Tattoos'],['wear','NPC clothing (4591)'],['bodies','🧬 Body codes'],['eyes','Eyes'],['peds','Ped models'],['vehicles','Vehicles'],['natives','Natives'],['save','Save data'],['full','Full database (1.7M)']];
+const WHO=[['','👥 Everyone'],['j','👨 Male · Jason Body'],['l','👩 Female · Lucia Body']];
+const RL={head:'Head',eyes:'Eyes',teeth:'Teeth',eyecaps:'Eye shine',lashes:'Lashes',brows:'Brows',beard:'Beard',hair:'Hairstyle',haircolour:'Hair colour',complexion:'Skin tone',overlay:'Skin / make-up',decal:'Decal',tattoo:'Tattoo',bodydecal:'Body decal',hands:'Hands',feet:'Feet',shape:'Shape',build:'Build'};
+const BODIES=[{"g":"j","t":"Skinny","n":"José Bermúdez","m":"cs_jose_bermudez","ok":false,"W":-0.68,"M":0.2,"d":"Light muscle tone, very low body fat.","code":"SGBODY1-599bcfd4.3a54fe6d.5c3bd966.6ea43d5e.20d5bef1.a93712f0.04e549d0.c6c1ef24.a3de6d52.448f47e1.4e3dcb9d.f2a89be2.23cd389c.b9f9b723.65e96669.550f62c7.e11dcb82","ns":17},{"g":"j","t":"Skinny","n":"Mattia","m":"cs_mattia","ok":false,"W":-0.49,"M":0.27,"d":"Light muscle tone, very low body fat.","code":"SGBODY1-32a6f6a9.a5ae809c.52e888ed.28cadf0c.2484bc76.e180d739.5bd25f27.edd14c8a.39eafc9b.042bbbc9.bff1f698.25386d04.a9024134.6b9514fe.d850f1ac.68ac2a29.fb971e2e.e0621b4c.55d45e0a.537b1373.35305228.3845e72b.55b34694.1020b55d.4dbca9d5.c16b785b","ns":26},{"g":"j","t":"Slim","n":"Chester Fuller","m":"cs_chester_fuller","ok":false,"W":-0.22,"M":0.2,"d":"Light muscle tone, lean frame, bigger belly.","code":"SGBODY1-0a1e6220.178bb5f3.a58d2940.6ea43d5e.830441f3.363aba16.e742bd00.c4cd3892.9e8401fe.b323aee6.b9f9b723.8a76a35b.2295229b.e11dcb82","ns":14},{"g":"j","t":"Slim","n":"Dr. Merle","m":"cs_dr_merle","ok":false,"W":-0.18,"M":0.2,"d":"Light muscle tone, lean frame, bigger belly.","code":"SGBODY1-0a1e6220.530fa87a.8418f394.f21716c8.5d4a9ff1.6ea43d5e.20d5bef1.042bbbc9.00fb4013.363aba16.e742bd00.50e95bc9.22df1f5d.9e8401fe.b323aee6.b9f9b723.fb580cc8.66592c6a.e11dcb82","ns":19},{"g":"j","t":"Toned","n":"Percy","m":"cs_percy","ok":false,"W":0.02,"M":0.53,"d":"Toned muscle, natural, balanced weight, broad chest and shoulders.","code":"SGBODY1-61e84f1d.0a1e6220.178bb5f3.e8ac2e5d.b98321b7.52e888ed.28cadf0c.49683ef3.46370feb.7a8a216c.e9c38bc1.bff1f698.14d7cb92.1d70a417.32d95948.507d342c.11c8cc14.bd7b0612.ef2513c3.07c1795f.946df4df.3e6c15d6.e3a52d1f.8d3200df.c16b785b","ns":25},{"g":"j","t":"Toned","n":"Alvan West","m":"cs_alvan_west","ok":false,"W":0.18,"M":0.5,"d":"Toned muscle, natural, balanced weight.","code":"SGBODY1-2f1c72b8.178bb5f3.f21716c8.c9d80c77.cef84f6f.32d95948.da8a2fc7.614a7a97.917f47d3.ef2513c3.f8d7e922.946df4df.041a18ff.eb20cc79.0b028595","ns":15},{"g":"j","t":"Athletic / lean","n":"Ian Billysgang","m":"cs_ian_billysgang","ok":false,"W":-0.8,"M":0.4,"d":"Toned muscle, very low body fat, big arms.","code":"SGBODY1-9187134f.178bb5f3.55e755a9.5d4a9ff1.28cadf0c.effbd5b5.e180d739.5bd25f27.6ea43d5e.c9d80c77.7a8a216c.cef84f6f.d39ea025.cec44cd0.25386d04.1d70a417.f7f3b859.bc186131.d24cfe8d.ebd62fc0.079147b6.5c7c7244.a927382a.066f791f.7fab696d.b9f9b723.5af8cfe8.550f62c7.c16b785b","ns":29},{"g":"j","t":"Athletic / lean","n":"Bert","m":"cs_bert","ok":false,"W":-0.24,"M":0.47,"d":"Toned muscle, lean frame, big arms.","code":"SGBODY1-2f1c72b8.d495c9cc.f944e496.55e755a9.c2516e7d.c5591e92.effbd5b5.e48058f0.5bd25f27.2d02bc5c.042bbbc9.bff1f698.d19dc1cf.0f0dea89.7835c27c.f4c409ac.e0621b4c.c568d313.bcbdc322.1020b55d.6a2764ea","ns":21},{"g":"j","t":"Stocky","n":"Giorgio Gallo","m":"cs_giorgio_gallo","ok":false,"W":0.37,"M":0.48,"d":"Toned muscle, fuller frame, bigger belly, big arms.","code":"SGBODY1-61e84f1d.420a1643.53f9a174.32a6f6a9.a5ae809c.5d4a9ff1.0f29664d.e48058f0.8c15bc00.5bd25f27.6ea43d5e.46370feb.042bbbc9.bff1f698.d19dc1cf.00fb4013.6c15d080.e742bd00.a595fd5c.1f79cdae.9329c037.f8d7e922.bece486b.10bf34e5.94ba9707.969e1dea.110cd8f4","ns":27},{"g":"j","t":"Stocky","n":"Boobie","m":"cs_boobie_ike","ok":false,"W":0.48,"M":0.25,"d":"Light muscle tone, fuller frame, bigger belly, big arms.","code":"SGBODY1-62edb869.32a6f6a9.a5ae809c.5d4a9ff1.2484bc76.5bd25f27.a9024134.6681da2c.9a172612.ad2717eb.90106548.78dbdd55.e6343e11","ns":13},{"g":"j","t":"Heavy","n":"Brian","m":"cs_brian_heder","ok":false,"W":0.63,"M":0.44,"d":"Toned muscle, a lot of body weight, bigger belly, big arms.","code":"SGBODY1-62edb869.60f504ce.5d4a9ff1.265cffcd.2d02bc5c.7a8a216c.41255628.507502c0.e742bd00.1d936876.2a819682.45593dc4.1f79cdae.efc1259f.01d67bf7.822a4874.2d67258e.78dbdd55.43bf74aa.29dfdf79","ns":20},{"g":"j","t":"Heavy","n":"Dr. Bill","m":"cs_dr_bill","ok":false,"W":0.72,"M":0,"d":"No extra muscle, a lot of body weight, bigger belly, big arms.","code":"SGBODY1-0a1e6220.9adb4624.60f504ce.830441f3.72566ea5.e742bd00.4216af3c.103e6500.d101d677.62fd5f28.efc1259f.08d89ab2.4cb3cefc.2d67258e.eb20cc79.402e6b6c.1ca109c3.f8467e9f","ns":18},{"g":"j","t":"Muscular","n":"Bar Aviator 2","m":"cs_bar_aviator2","ok":false,"W":-0.39,"M":0.56,"d":"Toned muscle, lean frame, broad chest and shoulders, visible abs, big arms.","code":"SGBODY1-58157bcd.0246007a.f21716c8.52e888ed.a3c60b08.effbd5b5.4ad6ac1f.28f2d850.0b4b4c93.2d02bc5c.46370feb.7a8a216c.e9c38bc1.d39ea025.14d7cb92.25386d04.ef4f4a05.e98904df.6b9514fe.4ccf78c9.0959eaa2.2d29021d.e0621b4c.22df1f5d.55bc168d.472b74da.8f911918.55b34694.1020b55d.5200b37d","ns":30},{"g":"j","t":"Muscular","n":"EJ Billysgang","m":"cs_ej_billysgang","ok":false,"W":-0.26,"M":0.55,"d":"Toned muscle, lean frame, broad chest and shoulders.","code":"SGBODY1-e3a5b95a.58157bcd.0246007a.f21716c8.c2516e7d.c5591e92.8b938886.4ad6ac1f.8c15bc00.44c4dc7c.20d5bef1.3b5365db.4cd94fab.bec15f6b.37bd1cac.25386d04.128a6180.e16c7c32.bc186131.11c8cc14.1f79cdae.55bc168d.2a64ba2d.3845e72b.a0fc5799.29dfdf79","ns":26},{"g":"j","t":"Big & muscular","n":"Boobie Driver","m":"cs_boobie_driver","ok":false,"W":0.4,"M":0.94,"d":"Strong, defined muscle, fuller frame, broad chest and shoulders, visible abs, big arms.","code":"SGBODY1-e0b949c9.9adb4624.a5ae809c.bb53d042.f10db4ee.0f29664d.2de666db.2b7db278.49683ef3.44c4dc7c.ab0ce5d8.3b5365db.41255628.bec15f6b.4db43c13.128a6180.6c15d080.da8a2fc7.e2cf81e3.1d7862a3.62fd5f28.59d3f793.265a4aba.946df4df.c4ae7c26.3fb179c9","ns":26},{"g":"l","t":"Slim","n":"Maryam Ansari","m":"cs_maryam_ansari","ok":false,"W":-0.4,"M":0,"d":"No extra muscle, lean frame.","code":"SGBODY1-d495c9cc.84e79dec.f4c409ac.401cacbf.07e4a424.1020b55d.b60e8237","ns":7},{"g":"l","t":"Slim","n":"Alicia","m":"cs_alicia","ok":false,"W":-0.16,"M":0,"d":"No extra muscle, lean frame, wider hips and butt.","code":"SGBODY1-9187134f.0246007a.1045854b.01f83d44.4a8df156.55bc168d.3845e72b.535c3858.c16b785b","ns":9},{"g":"l","t":"Slim","n":"Vicki","m":"cs_vicki","ok":true,"W":-0.03,"M":0.13,"d":"Light muscle tone, lean frame, fuller chest, wider hips and butt.","code":"SGBODY1-9187134f.53f9a174.9c73231c.e180d739.ba26c63b.ca9a0cef.e98904df.01f83d44.e2cf81e3.4a8df156.55bc168d.3845e72b.78dbdd55.535c3858.0a4780c5.c16b785b","ns":16},{"g":"l","t":"Toned","n":"Nastydimez Baelux","m":"cs_nastydimez_baelux","ok":false,"W":0.0,"M":0.4,"d":"Toned muscle, natural, balanced weight.","code":"SGBODY1-f2c26caf.9187134f.530fa87a.03266a09.55e755a9.e180d739.28f2d850.2d02bc5c.cef84f6f.37bd1cac.1d70a417.e0ca00f5.84e79dec.614a7a97.ec953a4a.917f47d3.55d45e0a.63232aad.bebc752e.1eb1d72e.78dbdd55.8d3200df.0a4780c5.3fb179c9","ns":24},{"g":"l","t":"Average","n":"Valentina","m":"cs_valentina","ok":true,"W":0.2,"M":0.13,"d":"Light muscle tone, natural, balanced weight, fuller chest.","code":"SGBODY1-03ff7512.53f9a174.a58d2940.e180d739.ba26c63b.ca9a0cef.e98904df.1959e557.e2cf81e3.917f47d3.e50b1137.e619434a.1283a1ae","ns":13},{"g":"l","t":"Average","n":"Mandy","m":"cs_mandy","ok":true,"W":0.25,"M":0.13,"d":"Light muscle tone, natural, balanced weight, fuller chest.","code":"SGBODY1-03ff7512.53f9a174.a58d2940.e180d739.ba26c63b.ca9a0cef.e98904df.1959e557.e2cf81e3.e50b1137.78dbdd55","ns":11},{"g":"l","t":"Toned","n":"Swamp Witch","m":"cs_swamp_witch","ok":false,"W":0.34,"M":0.4,"d":"Toned muscle, fuller frame, wider hips and butt.","code":"SGBODY1-f2c26caf.55e755a9.e180d739.e0ca00f5.e602bd89.2a819682.a968f6c6.304b6df1.9e8401fe.c275d7b4.ef691e9f.534a1046.969e1dea","ns":13},{"g":"l","t":"Athletic / lean","n":"Pricilla","m":"cs_pricilla_pace","ok":false,"W":-0.07,"M":0.4,"d":"Toned muscle, lean frame, wider hips and butt.","code":"SGBODY1-76dc7729.178bb5f3.1045854b.b5be17ed.e180d739.10ab62cb.32175688.bc186131.0ff1d707.22df1f5d.e50b1137.3845e72b.3e6c15d6.e619434a.535c3858.7ad9d1d3","ns":16},{"g":"l","t":"Curvy","n":"Lexy Campbell","m":"cs_lexy_campbell","ok":false,"W":0.38,"M":0,"d":"No extra muscle, fuller frame, fuller chest, wider hips and butt.","code":"SGBODY1-76dc7729.e8ac2e5d.e0ca00f5.0ff1d707.a968f6c6.c275d7b4.78dbdd55.1283a1ae","ns":8},{"g":"l","t":"Curvy","n":"Rhonda","m":"cs_rhonda","ok":false,"W":0.45,"M":0,"d":"No extra muscle, fuller frame, big arms.","code":"SGBODY1-2f1c72b8.4b63fc1d.e0ca00f5.609c31b9.e2cf81e3.917f47d3.88699d38.822a4874.7ccdbeb2.e619434a.a6373898.0a4780c5.3aae85ba","ns":13},{"g":"l","t":"Thick / curvy","n":"Shirley Baker","m":"cs_shirley_baker","ok":false,"W":0.57,"M":0.2,"d":"Light muscle tone, a lot of body weight, fuller chest, wider hips and butt, big arms.","code":"SGBODY1-58157bcd.178bb5f3.e8ac2e5d.3c70ef3c.6c15d080.9a172612.0ff1d707.a595fd5c.efc1259f.946df4df.50278e9a","ns":11},{"g":"l","t":"Thick / curvy","n":"Zaria Luckett","m":"cs_zaria_luckett","ok":false,"W":0.87,"M":0.25,"d":"Light muscle tone, a lot of body weight, fuller chest, wider hips and butt, big arms.","code":"SGBODY1-2aa94b1d.03ff7512.8418f394.5d4a9ff1.e180d739.c411ae2b.bff1f698.72566ea5.e742bd00.ccab89e0.103e6500.3c950c9c.9329c037.08d89ab2.4cb3cefc.1a9d67f6.7a003dd1.43bf74aa.9cea2dd4.c16b785b","ns":20},{"g":"l","t":"Muscular","n":"Linda","m":"cs_linda","ok":false,"W":0.56,"M":0.55,"d":"Toned muscle, a lot of body weight.","code":"SGBODY1-53f9a174.a904805c.52e888ed.4ad6ac1f.41255628.bff1f698.72566ea5.609c31b9.917f47d3.4cb3cefc.a3608563.1283a1ae","ns":12},{"g":"l","t":"Big & muscular","n":"Yvonne","m":"cs_yvonne","ok":false,"W":0.34,"M":0.87,"d":"Strong, defined muscle, fuller frame, smaller chest, wider hips and butt.","code":"SGBODY1-76dc7729.51170dbc.32a6f6a9.5c3bd966.bb53d042.ab0ce5d8.e9c38bc1.bc2d2c58.33185b2a.abdc539c.0ff1d707.ad2717eb.f2a89be2.822a4874.10bf34e5.eb20cc79.0a4780c5.29dfdf79","ns":18},{"g":"l","t":"Big & muscular","n":"Rita","m":"cs_rita","ok":false,"W":0.55,"M":0.87,"d":"Strong, defined muscle, a lot of body weight, smaller chest, wider hips and butt, big arms.","code":"SGBODY1-76dc7729.2f1c72b8.4b63fc1d.32a6f6a9.5c3bd966.bb53d042.ab0ce5d8.e9c38bc1.e0ca00f5.6681da2c.609c31b9.715e8f1f.e2cf81e3.917f47d3.88699d38.c22bb2bd.822a4874.7ccdbeb2.e619434a.a6373898.0a4780c5.3aae85ba","ns":22}];
+const GEN=new Set(['bodies','looks','hair','skin','beards','wear','tattoos','eyes']);
+let D=null,items=[],shown=40,cat='all',who='',full=[],fullMsg='',scan=null;
+const SH=[];for(const a of '0123456789abcdef')for(let b=0;b<4;b++)SH.push(a+b);
+const cache={};
+async function shard(k){if(!cache[k])cache[k]=fetch('db/'+k+'.tsv').then(r=>{if(!r.ok)throw 0;return r.text()});return cache[k]}
+const hexq=q=>{const m=q.trim().toLowerCase().replace(/^0x/,'');return /^[0-9a-f]{2,8}$/.test(m)?m:''};
+async function lookup(h){const k=h[0]+(parseInt(h[1],16)>>2);const t=await shard(k);const out=[];for(const ln of t.split('\n')){if(ln.startsWith(h)){const [x,n]=ln.split('\t');out.push({c:'full',w:'',t:n.split(/[|,]\s*/)[0]||x,x,sub:n.length>120?n.slice(0,120)+'…':n,s:''});if(out.length>=200)break}}return out}
+async function scanAll(toks){const my=scan={stop:false};full=[];let done=0;
+  for(const k of SH){if(my.stop)return;let t;try{t=await shard(k)}catch(e){fullMsg='Download failed. Check your connection.';draw();return}
+    for(const ln of t.split('\n')){const l=ln.toLowerCase();if(toks.every(x=>l.includes(x))){const [x,n]=ln.split('\t');full.push({c:'full',w:'',t:(n||'').split(/[|,]\s*/)[0]||x,x,sub:(n||'').slice(0,120),s:''});if(full.length>=300)break}}
+    done++;fullMsg=`Searching the full database… ${Math.round(done/SH.length*100)}% · ${full.length} found`;if(full.length>=300){fullMsg=`First 300 results. Narrow your search to see others.`;break}draw()}
+  if(!my.stop&&full.length<300)fullMsg=`Search complete: ${full.length} results in 1.7 million hashes.`;scan=null;draw()}
+try{const s=JSON.parse(localStorage.getItem('hashq')||'{}');cat=s.cat||cat;who=s.who||who;if(cat==='bodies')cat='all';}catch(e){}
+
+const save=()=>{try{localStorage.setItem('hashq',JSON.stringify({cat,who}))}catch(e){}};
+const chips=(el,list,val,fn)=>{el.innerHTML=list.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${k===val}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(b&&b.dataset.k!==undefined){fn(b.dataset.k);draw()}}};
+
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1400)};
+async function copy(txt,label){try{await navigator.clipboard.writeText(txt);toast(label||'Copied')}catch(e){prompt0(txt)}}
+function prompt0(txt){const t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Long-press to copy')}t.remove()}
+
+function kerosene(L){const ks=[...L.f,...L.h,...L.b];const m=/^ped_|^0x/.test(L.m)?'0x'+L.m.replace(/^ped_|^0x/,''):L.m;return `npc.1=${m}|look:1,`+ks.map(k=>`=${k}:44e21c90`).join(',')}
+
+function build(){
+  const r=D.roles,out=[];
+  D.looks.forEach(L=>{const head=[...L.f].find(k=>r[k]==='head')||L.f[0]||'';const sk=[...L.f,...L.b].find(k=>r[k]==='complexion');
+    out.push({c:'looks',w:L.w,t:L.n,x:head,L,sk,ok:L.k==='proven',s:norm([L.n,L.m,L.id,...L.f,...L.h,...L.b].join(' '))})});
+  D.hair.forEach(h=>out.push({c:'hair',w:h.w,t:h.n[0],x:h.x,sub:h.n.length>1?'Also: '+h.n.slice(1,4).join(' · '):'',src:h.src,s:norm([h.x,...h.n,...h.src].join(' '))}));
+  D.skin.forEach(h=>out.push({c:'skin',w:h.w,t:'Skin tone '+H(h.x),x:h.x,src:h.src,ok:['14e0819e','69967828'].includes(h.x),s:norm([h.x,'piel skin tone complexion',...h.src].join(' '))}));
+  D.beards.forEach(b=>out.push({c:'beards',w:'j',t:b.n,x:b.x,s:norm(b.x+' barba beard '+b.n)}));
+  D.tattoos.forEach(b=>out.push({c:'tattoos',w:b.w,t:b.n,x:b.x,s:norm(b.x+' tatuaje tattoo '+b.n)}));
+  const KC={'shoes/feet':'👞 Shoes','bottoms':'👖 Bottoms','glasses':'🕶️ Glasses','hats/headwear':'🧢 Hats & headwear','accessories-other':'🧣 Accessory','tops':'👕 Tops','costume':'🎭 Costume','chains/necklaces':'⛓️ Chains','underwear':'🩲 Underwear','watches':'⌚ Watches','bracelets':'📿 Bracelets','piercings':'💎 Piercings','bags':'🎒 Bags / gloves','earrings':'💎 Earrings','rings':'💍 Rings','gloves':'🧤 Gloves','jackets':'🧥 Jackets','masks':'😷 Masks','dresses':'👗 Dresses','other':'Other','full-body':'🦺 Full body','neckwear':'🧣 Neckwear','hats':'🧢 Hats','shoes':'👞 Shoes','jewellery':'💍 Jewellery'};
+  D.wear.forEach(b=>{const kc=KC[b.k]||(b.k?b.k:'Piece');out.push({c:'wear',w:b.w,t:b.n,x:b.x,ok:true,sub:kc+' · Wardrobe → NPC clothes (1.68) or Custom hash → piece',s:norm([b.x,'npc wear ropa clothes clothing',b.n,b.k,kc].join(' '))})});
+  D.eyes.forEach(b=>out.push({c:'eyes',w:'l',t:'Eyes: '+b.n,x:b.x,ok:/confirmed/i.test(b.n),s:norm(b.x+' ojos eyes '+b.n)}));
+  D.peds.forEach(b=>out.push({c:'peds',w:'',t:b.m,x:b.x,sub:'Ped model (game table)',s:norm(b.x+' ped modelo '+b.m)}));
+  (D.extra||[]).forEach(([x,n,d,t])=>out.push({c:t==='Native'?'natives':'save',w:'',t:n||H(x),x,sub:[t,d].filter(Boolean).join(' · '),s:norm([x,n,d,t].join(' '))}));
+  D.vehicles.forEach(b=>out.push({c:'vehicles',w:'',t:b.n,x:b.x,sub:[b.m,b.cl].filter(Boolean).join(' · '),s:norm([b.x,b.m,b.n,b.cl,'vehiculo carro car vehicle'].join(' '))}));
+  BODIES.forEach(b=>out.push({c:'bodies',w:b.g,t:b.t+' · '+b.n,x:'',B:b,ok:b.ok,s:norm(['body code sgbody cuerpo',b.t,b.n,b.m,b.d,b.t.includes('Skinny')||b.t.includes('Slim')?'skinny flaco delgado slim':'',b.t.includes('uscular')||b.t.includes('Athletic')||b.t.includes('Toned')?'muscular musculoso fit gym':'',b.t.includes('Heavy')||b.t.includes('Stocky')||b.t.includes('urvy')?'gordo heavy thick curvy':''].join(' '))}));
+  out.forEach(it=>{if(it.w)it.s+=gw(it.w)});items=out;
+}
+
+const CL=Object.fromEntries(CATS);
+function gw(w){return (w.includes('j')?' hombre hombres jason masculino male man men':'')+(w.includes('l')?' mujer mujeres lucia femenino female woman women':'')}
+function card(it,i){
+  const tags=[`<span class="tag">${CL[it.c]}</span>`];
+  if(it.w.includes('j')&&it.w.includes('l'))tags.push('<span class="tag j">👥 Male & female</span>');
+  else if(it.w.includes('j'))tags.push('<span class="tag j">👨 MALE · Jason</span>');
+  else if(it.w.includes('l'))tags.push('<span class="tag l">👩 FEMALE · Lucia</span>');
+  if(it.ok)tags.push('<span class="tag ok">Confirmed</span>');
+  let body='';
+  if(it.B){const b=it.B;body+=`<div class="meta">${esc(b.d)}</div><div class="meta">From the NPC <b>${esc(b.n)}</b> (<code>${esc(b.m)}</code>) · ${b.ns} sliders</div><div class="code">${esc(b.code)}</div><div class="act"><button data-copy="${esc(b.code)}" data-lbl="Body code copied">Copy body code</button></div>`}
+  if(it.sub)body+=`<div class="meta">${esc(it.sub)}</div>`;
+  if(it.src)body+=`<div class="meta">Used by: ${esc(it.src.slice(0,5).join(' · '))}</div>`;
+  if(it.L){const L=it.L,r=D.roles,grp=[['Face & make-up',L.f],['Hair',L.h],['Body & skin',L.b],['NPC clothing',L.c]];
+    body+=`<div class="meta">Model <code>${esc(L.m)}</code>${it.sk?` · Skin <code>${H(it.sk)}</code>`:''}</div>`;
+    body+=`<details><summary>Show kits (${L.f.length+L.h.length+L.b.length+L.c.length})</summary>`+grp.filter(g=>g[1].length).map(([n,ks])=>`<div class="kits"><b>${n}</b>${ks.map(k=>`<div class="kit"><span>${esc(RL[r[k]]||r[k]||'Piece')}</span><button data-copy="${H(k)}">${H(k)}</button></div>`).join('')}</div>`).join('')+`</details>`;
+    body+=`<div class="act"><button data-ker="${i}">Copy Kerosene line</button>${it.sk?`<button class="alt" data-copy="${H(it.sk)}">Copy skin tone</button>`:''}</div>`;}
+  return `<article class="card"><div class="hd"><div><h2>${esc(it.t)}</h2><div class="tags">${tags.join('')}</div></div>${it.x?`<button class="hx" data-copy="${H(it.x)}" aria-label="Copy ${H(it.x)}">${H(it.x)}</button>`:''}</div>${body}</article>`;
+}
+
+
+const INTENT=[
+ {k:'tattoos',label:'🖋️ Tattoos',cat:'tattoos',roles:['tattoo','decal','bodydecal'],w:['tattoo','tattoos','tatoo','tatoos','tattos','tatto','tatus','tatu','tatuaje','tatuajes','tats','tat','ink','tattooes']},
+ {k:'hair',label:'💈 Hair',cat:'hair',roles:['hair','haircolour'],w:['hair','hairs','pelo','cabello','peinado','peinados','hairstyle','hairstyles','corte','haircut','cut','locs','dreads']},
+ {k:'beard',label:'🧔 Beard',cat:'beards',roles:['beard'],w:['beard','beards','barba','barbas']},
+ {k:'skin',label:'🎨 Skin',cat:'skin',roles:['complexion','overlay'],w:['skin','piel','tono','tone','complexion','skintone']},
+ {k:'face',label:'🙂 Face',cat:'looks',roles:['head','brows','eyes','lashes','teeth','eyecaps'],w:['face','cara','head','rostro']},
+ {k:'eyes',label:'👁️ Eyes',cat:'eyes',roles:['eyes','eyecaps','lashes'],w:['eyes','eye','ojos','ojo']},
+ {k:'makeup',label:'💄 Make-up',cat:'looks',roles:['overlay'],w:['makeup','maquillaje']},
+ {k:'body',label:'💪 Body',cat:'looks',roles:['build','shape','hands','feet'],w:['body','cuerpo','build']},
+ {k:'clothes',label:'👕 Clothes',cat:'wear',roles:['@c'],w:['clothes','clothing','ropa','outfit','outfits','fit','drip']}];
+const IW={};INTENT.forEach(t=>t.w.forEach(x=>IW[x]=t));
+function lev(a,b){if(Math.abs(a.length-b.length)>3)return 9;const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
+let TN=null;
+function partCards(toks){
+  const ints=[...new Set(toks.filter(t=>IW[t]).map(t=>IW[t]))];const names=toks.filter(t=>!IW[t]);
+  if(!ints.length||!names.length)return {html:'',names,ints};
+  if(!TN){TN={};D.tattoos.forEach(t=>TN[t.x]=t.n)}
+  const r=D.roles;const m0=D.looks.filter(L=>{const n=norm(L.n+' '+L.m+' '+L.id);return names.every(x=>n.includes(x))});const mw=m0.filter(L=>!who||L.w.includes(who));const looks=(mw.length?mw:m0).slice(0,6);
+  if(!looks.length){
+    const sugg=[...new Set(D.looks.map(L=>L.n))].map(n=>[n,Math.min(...norm(n).split(/[^a-z0-9]+/).filter(Boolean).map(w=>lev(w,names[0])))]).filter(x=>x[1]<=2).sort((a,b)=>a[1]-b[1]).slice(0,6);
+    return {names,ints,html:`<div class="card"><h2>No NPC called “${esc(names.join(' '))}”</h2><div class="meta">${sugg.length?'Did you mean: ':'Try the NPC\'s first name or model (cs_…).'}${sugg.map(([n])=>`<button class="sugg" data-sugg="${esc(norm(n)+' '+ints.map(t=>t.w[0]).join(' '))}">${esc(n)}</button>`).join(' ')}</div></div>`};
+  }
+  let html='';
+  looks.forEach(L=>ints.forEach(t=>{
+    const all=[...L.f,...L.h,...L.b];
+    const ks=t.roles[0]==='@c'?L.c:all.filter(k=>t.roles.includes(r[k]));
+    const wtag=L.w.includes('j')?'<span class="tag j">👨 MALE · Jason</span>':'<span class="tag l">👩 FEMALE · Lucia</span>';
+    if(!ks.length){html+=`<article class="card npc"><h2>${esc(L.n)} · ${t.label}</h2><div class="tags">${wtag}</div><div class="meta">This NPC has no ${t.k==='tattoos'?'tattoo':t.k} kits in the data.</div></article>`;return}
+    const lab=k=>TN[k]?TN[k]:t.k==='tattoos'&&r[k]!=='tattoo'?'Tattoo / skin decal':(RL[r[k]]||r[k]||'Piece');
+    html+=`<article class="card npc"><h2>${esc(L.n)} · ${t.label}</h2><div class="tags">${wtag}<span class="tag">${esc(L.m)}</span></div><div class="kits">${ks.map(k=>`<div class="kit"><span>${esc(lab(k))}</span><button data-copy="${H(k)}">${H(k)}</button></div>`).join('')}</div><div class="act"><button data-copy="${ks.map(H).join(' ')}">Copy all (${ks.length})</button></div>${t.k==='tattoos'?'<div class="meta">NPC tattoos are often stored as skin decals. Add them with Custom hash → Tattoo, or use the whole look with Kerosene.</div>':''}</article>`;
+  }));
+  return {html,names,ints};
+}
+let res=[];
+function draw(){
+  if(!D)return;
+  chips($('cats'),CATS.filter(c=>c[0]!=='bodies'),cat,k=>{cat=k;shown=40;save()});
+  chips($('who'),WHO,who,k=>{who=k;shown=40;save()});
+  const toks=norm($('q').value.trim()).replace(/\b0x/g,'').split(/\s+/).filter(Boolean);
+  if(cat==='full'){
+    const hx=hexq($('q').value);
+    $('count').textContent=fullMsg||'';
+    const intro=`<div class="card"><h2>Full database: 1,731,544 hashes</h2><div class="meta">Every name in gta6-hash-database. Type a hash (with or without 0x) and it shows up instantly. Searching by name downloads the whole database (about 58 MB), so Wi-Fi is best.</div><div class="act">${toks.length&&!hx?(scan?'<button id="stop" class="alt">Stop</button>':'<button id="scan">Search “'+esc($('q').value.trim())+'” in the full database</button>'):''}</div></div>`;
+    res=full;$('list').innerHTML=intro+full.slice(0,shown).map((it,i)=>card(it,i)).join('');$('more').hidden=full.length<=shown;
+    if(hx&&hx.length>=2&&!scan){lookup(hx).then(r=>{if(hexq($('q').value)!==hx)return;full=r;fullMsg=r.length?r.length+' results for '+H(hx):'That hash is not in the database.';res=full;$('count').textContent=fullMsg;$('list').innerHTML=intro+full.slice(0,shown).map((it,i)=>card(it,i)).join('');$('more').hidden=full.length<=shown}).catch(()=>{$('count').textContent='Download failed. Check your connection.'})}
+    return;
+  }
+  const P=toks.length>1?partCards(toks):{html:'',names:toks,ints:[]};
+  const q2=P.ints.length&&P.names.length?P.names:toks;const c2=P.ints.length&&P.names.length&&cat==='all'?P.ints[0].cat:cat;
+  res=items.filter(it=>(c2==='all'||it.c===c2)&&(!who||(it.w?it.w.includes(who):!GEN.has(it.c)&&c2!=='all'))&&q2.every(t=>it.s.includes(t)));
+  if(!res.length&&q2!==toks)res=items.filter(it=>(cat==='all'||it.c===cat)&&(!who||(it.w?it.w.includes(who):!GEN.has(it.c)&&cat!=='all'))&&q2.every(t=>it.s.includes(t)));
+  if(who&&!q2.length)res.sort((a,b)=>(b.c==='bodies')-(a.c==='bodies'));
+  if(q2.length)res.sort((a,b)=>(norm(b.t).startsWith(q2[0])?1:0)-(norm(a.t).startsWith(q2[0])?1:0));
+  $('count').textContent=res.length.toLocaleString('en')+' results';
+  const BI=who&&cat==='all'&&!toks.length?`<div class="card npc"><h2>🧬 ${who==='j'?'Jason':'Lucia'} body codes</h2><div class="meta">15 bodies made from the body shapes of real NPCs in the game: skinny, slim, toned, athletic, curvy, heavy and muscular. They come first; after them come this character's hairstyles, tattoos, clothes and looks.</div><div class="meta"><b>How to use:</b> copy a code → in Save Garage open Wardrobe → <b>Body sliders</b> → paste it in <b>Body code</b> → apply, then save. Body sliders are experimental (tested on PS5 by players). Only the ones marked Confirmed come from a confirmed save. Keep a backup.</div></div>`:'';
+  $('list').innerHTML=BI+P.html+(res.length?res.slice(0,shown).map((it,i)=>card(it,i)).join(''):(P.html?'':'<div class="empty">Nothing found. Try another word, or the hash without 0x.</div>'));
+  $('more').hidden=res.length<=shown;
+}
+
+$('q').addEventListener('input',()=>{shown=40;if(scan)scan.stop=true,scan=null;full=[];fullMsg='';draw()});
+document.addEventListener('click',e=>{if(e.target.id==='scan'){const toks=norm($('q').value.trim()).split(/\s+/).filter(Boolean);if(toks.length)scanAll(toks);draw()}if(e.target.id==='stop'&&scan){scan.stop=true;scan=null;fullMsg='Search stopped. '+full.length+' found.';draw()}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-sugg]');if(b){$('q').value=b.dataset.sugg;shown=40;draw()}});
+$('more').onclick=()=>{shown+=40;draw()};
+$('list').addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c)return copy(c.dataset.copy,c.dataset.lbl||'Copied '+c.dataset.copy);const k=e.target.closest('[data-ker]');if(k)copy(kerosene(res[+k.dataset.ker].L),'Kerosene line copied')});
+addEventListener('claude:export',e=>e.detail.setRows('#list',res.map(it=>({Name:it.t,Category:CL[it.c],Hash:it.x?H(it.x):'',Character:it.w,Detail:it.sub||(it.src||[]).join(' · ')}))));
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;build();fetch('extra.json').then(r=>r.json()).then(x=>{D.extra=x;build();draw()}).catch(()=>{});$('sub').textContent=`Looks, hairstyles, skin, beards, tattoos, NPC clothing, peds, vehicles, natives and save data, plus the full 1.7 million hash database. Tap a hash to copy it.`;draw()}).catch(()=>{$('sub').textContent='Could not load the data. Reload the page.'});
+}
+</script>
+</body>
+</html>
