@@ -4,7 +4,7 @@ A mobile web app to search GTA 6 hashes: NPC looks (with Kerosene lines), hairst
 
 **Made by [Sxniex](https://github.com/Sxniex)**
 
-**Open it:** https://sxniex.github.io/gta6-hash-finder./
+**Open it:** https://sxniex.github.io/gta6-hash-finder/
 
 ## Credits and licence
 
